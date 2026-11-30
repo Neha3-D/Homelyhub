@@ -23,8 +23,11 @@ app.use(express.urlencoded({limit:"100mb", extended:true}))
 app.use(cookieParser());
 
 app.use(cors({
-    origin: process.env.ORIGIN_ACCESS_URL,
-    credentials:true
+  origin: [
+    "http://localhost:5173",
+    "https://homelyhubweb.netlify.app"
+  ],
+  credentials: true
 }));
 
 connectDB();
